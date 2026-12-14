@@ -41,6 +41,10 @@ def build_window(bundle):
                 row[key] = float(row[key])
                 if not math.isfinite(row[key]) or (key in cfg.get("nonnegative_features", []) and row[key] < 0):
                     raise ValueError(key)
+            for key in ("humidity", "clouds"):
+                if key in row and not 0 <= row[key] <= 1:
+                    result.set(f"{key.title()} must be between 0 and 1.")
+                    return
             value = bundle["pipeline"].predict(pd.DataFrame([row]))[0]
             result.set(f"Estimated multiplier   {value:.3f}×")
         except ValueError:
@@ -55,4 +59,5 @@ if __name__ == "__main__":
     artifact = Path(__file__).resolve().parents[1] / "reports/model.joblib"
     window, _, _ = build_window(joblib.load(artifact))
     window.mainloop()
+
 
