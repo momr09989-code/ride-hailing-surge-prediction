@@ -19,8 +19,7 @@ from sklearn.tree import DecisionTreeRegressor
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def main():
-    cfg = json.loads((ROOT / "config/dataset.json").read_text())
+def load_quotes(cfg):
     data = pd.read_csv(ROOT / cfg["path"]).drop_duplicates()
     if cfg["company_column"]:
         data = data.loc[data[cfg["company_column"]].eq(cfg["company_value"])].copy()
@@ -49,6 +48,14 @@ def main():
         numeric.extend(weather["features"])
     for column in numeric:
         data[column] = pd.to_numeric(data[column], errors="coerce").replace([np.inf, -np.inf], np.nan)
+    return data, numeric, weather_quality
+
+
+def main():
+    cfg = json.loads((ROOT / "config/dataset.json").read_text())
+    data, numeric, weather_quality = load_quotes(cfg)
+    target = cfg["target_column"]
+    stamp = cfg["timestamp_column"]
     for column in cfg.get("nonnegative_features", []):
         data.loc[data[column] < 0, column] = np.nan
     features = numeric + cfg["categorical_features"]

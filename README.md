@@ -13,6 +13,8 @@ python src/app.py
 
 The GUI loads the included fitted model. Select the pickup, destination and service, enter local weekday, hour and distance, and adjust the weather. Weather defaults use training medians. The displayed result is a research estimate for Boston quotes collected in 2018.
 
+Use **Regular fare** or **Expected surge** to fill the form and run an example. With the included model, the examples predict 1.001× and 1.053×. Edit any field and run the prediction again to compare. Choose العربية or English from the language menu.
+
 ## Reproduce or change the training data
 
 Download [Uber & Lyft Cab prices](https://www.kaggle.com/datasets/ravi72munde/uber-lyft-cab-prices). Extract cab_rides.csv and weather.csv into data/raw/. Then run:
@@ -37,3 +39,5 @@ Edit config/dataset.json to select a new CSV, target, company, numeric and categ
 ## Team handover
 
 Each member should choose a substantive change, implement it on their own branch, run the relevant checks, and open a pull request under their own account. Suitable work includes investigating weather coverage, comparing errors by service, testing a new CSV configuration, and improving input validation. Record actual contributions in the pull requests.
+
+Run `python src/audit_outliers.py` to reproduce the [outlier audit](reports/outliers-ar.md) and its [per-feature counts](reports/outliers.csv).
