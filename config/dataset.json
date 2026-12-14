@@ -1,0 +1,41 @@
+{
+  "path": "data/raw/cab_rides.csv",
+  "target_column": "surge_multiplier",
+  "company_column": "cab_type",
+  "company_value": "Lyft",
+  "timestamp_column": "time_stamp",
+  "timestamp_unit": "ms",
+  "timezone": "America/New_York",
+  "numeric_features": [
+    "distance"
+  ],
+  "categorical_features": [
+    "source",
+    "destination",
+    "name"
+  ],
+  "excluded_columns": [
+    "price",
+    "id",
+    "product_id"
+  ],
+  "normal_multiplier": 1.0,
+  "weather": {
+    "path": "data/raw/weather.csv",
+    "ride_location": "source",
+    "station": "location",
+    "time": "time_stamp",
+    "unit": "s",
+    "features": [
+      "temp",
+      "humidity",
+      "wind",
+      "clouds",
+      "pressure"
+    ],
+    "max_age_hours": 3
+  },
+  "nonnegative_features": [
+    "distance"
+  ]
+}

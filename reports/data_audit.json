@@ -1,0 +1,99 @@
+{
+  "configuration": {
+    "path": "data/raw/cab_rides.csv",
+    "target_column": "surge_multiplier",
+    "company_column": "cab_type",
+    "company_value": "Lyft",
+    "timestamp_column": "time_stamp",
+    "timestamp_unit": "ms",
+    "timezone": "America/New_York",
+    "numeric_features": [
+      "distance"
+    ],
+    "categorical_features": [
+      "source",
+      "destination",
+      "name"
+    ],
+    "excluded_columns": [
+      "price",
+      "id",
+      "product_id"
+    ],
+    "normal_multiplier": 1.0,
+    "weather": {
+      "path": "data/raw/weather.csv",
+      "ride_location": "source",
+      "station": "location",
+      "time": "time_stamp",
+      "unit": "s",
+      "features": [
+        "temp",
+        "humidity",
+        "wind",
+        "clouds",
+        "pressure"
+      ],
+      "max_age_hours": 3
+    },
+    "nonnegative_features": [
+      "distance"
+    ]
+  },
+  "selected_company": "Lyft",
+  "training_blockers": [],
+  "rows": 693071,
+  "columns": [
+    "distance",
+    "cab_type",
+    "time_stamp",
+    "destination",
+    "source",
+    "price",
+    "surge_multiplier",
+    "id",
+    "product_id",
+    "name"
+  ],
+  "duplicate_rows": 0,
+  "missing_by_column": {
+    "distance": 0,
+    "cab_type": 0,
+    "time_stamp": 0,
+    "destination": 0,
+    "source": 0,
+    "price": 55095,
+    "surge_multiplier": 0,
+    "id": 0,
+    "product_id": 0,
+    "name": 0
+  },
+  "companies": {
+    "Lyft": {
+      "rows": 307408,
+      "missing_target": 0,
+      "unique_target_values": 7,
+      "surge_rows": 20975,
+      "target_distribution": {
+        "1.0": 286433,
+        "1.25": 11085,
+        "1.5": 5065,
+        "1.75": 2420,
+        "2.0": 2239,
+        "2.5": 154,
+        "3.0": 12
+      },
+      "has_target_variation": true
+    },
+    "Uber": {
+      "rows": 385663,
+      "missing_target": 0,
+      "unique_target_values": 1,
+      "surge_rows": 0,
+      "target_distribution": {
+        "1.0": 385663
+      },
+      "has_target_variation": false
+    }
+  }
+}

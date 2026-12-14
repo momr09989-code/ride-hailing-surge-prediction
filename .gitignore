@@ -1,0 +1,9 @@
+data/raw/*
+!data/raw/.gitkeep
+__pycache__/
+.venv/
+*.joblib
+
+*.xlsx
+*.pdf
+!reports/model.joblib

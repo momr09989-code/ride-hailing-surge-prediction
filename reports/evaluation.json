@@ -1,0 +1,145 @@
+{
+  "company": "Lyft",
+  "train_rows": 245331,
+  "test_rows": 62077,
+  "test_start": "2018-12-15 11:25:08.158000-05:00",
+  "model": "{'model': HistGradientBoostingRegressor(early_stopping=False, random_state=42), 'model__max_leaf_nodes': 7}",
+  "candidates": [
+    {
+      "parameters": "DummyRegressor(constant=1.0, strategy='constant')",
+      "preprocessing": "full",
+      "settings": {},
+      "cv_rmse": 0.13770319555865665
+    },
+    {
+      "parameters": "LinearRegression()",
+      "preprocessing": "one numeric feature",
+      "settings": {},
+      "cv_rmse": 0.13410244501558113
+    },
+    {
+      "parameters": "LinearRegression()",
+      "preprocessing": "full",
+      "settings": {},
+      "cv_rmse": 0.13227878600148196
+    },
+    {
+      "parameters": "Ridge(alpha=1)",
+      "preprocessing": "quadratic numeric",
+      "settings": {},
+      "cv_rmse": 0.1586706927764797
+    },
+    {
+      "parameters": "HistGradientBoostingRegressor(early_stopping=False, random_state=42)",
+      "preprocessing": "full",
+      "settings": {
+        "model__max_leaf_nodes": 7
+      },
+      "cv_rmse": 0.13208591375508708
+    },
+    {
+      "parameters": "HistGradientBoostingRegressor(early_stopping=False, random_state=42)",
+      "preprocessing": "full",
+      "settings": {
+        "model__max_leaf_nodes": 15
+      },
+      "cv_rmse": 0.13271249694272705
+    },
+    {
+      "parameters": "Ridge()",
+      "preprocessing": "full",
+      "settings": {
+        "model__alpha": 1
+      },
+      "cv_rmse": 0.13227882461941412
+    },
+    {
+      "parameters": "Ridge()",
+      "preprocessing": "full",
+      "settings": {
+        "model__alpha": 10
+      },
+      "cv_rmse": 0.13227919823435383
+    },
+    {
+      "parameters": "DecisionTreeRegressor(random_state=42)",
+      "preprocessing": "full",
+      "settings": {
+        "model__max_depth": 4
+      },
+      "cv_rmse": 0.13275552991806172
+    },
+    {
+      "parameters": "DecisionTreeRegressor(random_state=42)",
+      "preprocessing": "full",
+      "settings": {
+        "model__max_depth": 8
+      },
+      "cv_rmse": 0.13635065747210598
+    },
+    {
+      "parameters": "DecisionTreeRegressor(random_state=42)",
+      "preprocessing": "full",
+      "settings": {
+        "model__max_depth": 12
+      },
+      "cv_rmse": 0.15641945050509012
+    }
+  ],
+  "mse": 0.018493127840192053,
+  "rmse": 0.1359894401789788,
+  "r2": 0.03682917289450849,
+  "surge_test_rows": 4335,
+  "surge_rmse": 0.49609280723923344,
+  "weather_quality": {
+    "matched_quotes": 307408,
+    "unmatched_quotes": 0,
+    "duplicate_station_times": 0,
+    "missing_inputs_after_join": {
+      "temp": 0,
+      "humidity": 0,
+      "wind": 0,
+      "clouds": 0,
+      "pressure": 0
+    }
+  },
+  "baseline_test_mse": 0.020245018283744382,
+  "baseline_test_rmse": 0.14228498966421013,
+  "by_multiplier": [
+    {
+      "actual": 1.0,
+      "count": 57742,
+      "rmse": 0.03748145576613548
+    },
+    {
+      "actual": 1.25,
+      "count": 2271,
+      "rmse": 0.20609866603560661
+    },
+    {
+      "actual": 1.5,
+      "count": 1041,
+      "rmse": 0.45154579274086215
+    },
+    {
+      "actual": 1.75,
+      "count": 493,
+      "rmse": 0.6988386366614521
+    },
+    {
+      "actual": 2.0,
+      "count": 495,
+      "rmse": 0.9444743280609083
+    },
+    {
+      "actual": 2.5,
+      "count": 33,
+      "rmse": 1.4379434086804939
+    },
+    {
+      "actual": 3.0,
+      "count": 2,
+      "rmse": 1.9496755907249539
+    }
+  ]
+}
