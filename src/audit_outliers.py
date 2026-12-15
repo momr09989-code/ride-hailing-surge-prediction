@@ -8,7 +8,7 @@ from train import ROOT, load_quotes
 
 def main():
     cfg = json.loads((ROOT / "config/dataset.json").read_text())
-    data, numeric, _ = load_quotes(cfg)
+    data, numeric, _ = load_quotes(cfg, audit=True)
     stamps = data[cfg["timestamp_column"]]
     unique_times = stamps.drop_duplicates().reset_index(drop=True)
     train = stamps < unique_times.iloc[int(len(unique_times) * 0.8)]

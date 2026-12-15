@@ -1,3 +1,5 @@
+> Historical review before retraining. See [current evaluation](evaluation.json).
+
 # Independent Project Review & Recommendations
 
 Scope inspected: `README.md`, `config/dataset.json`, `src/audit_data.py`, `src/train.py`, `reports/data_audit.json`, and `reports/evaluation.json`.

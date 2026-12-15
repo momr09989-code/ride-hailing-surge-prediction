@@ -6,24 +6,18 @@ EXAMPLES = (
     (
         "سعر عادي",
         "Regular fare",
-        {"source": "Financial District", "destination": "Back Bay", "name": "Shared"},
+        {"source": "Financial District", "destination": "Boston University", "name": "Shared", "distance": 5.41, "temp": 35.75, "humidity": .89, "wind": 10.17, "clouds": 1., "pressure": 1003.91, "hour": 6},
     ),
     (
         "زيادة متوقعة",
         "Expected surge",
-        {"source": "Northeastern University", "destination": "Back Bay", "name": "Lux"},
+        {"source": "Back Bay", "destination": "Haymarket Square", "name": "Lux Black XL"},
     ),
 )
 
 EXAMPLE_INPUTS = {
-    "distance": 2.15,
-    "temp": 40.63,
-    "humidity": 0.73,
-    "wind": 5.67,
-    "clouds": 0.74,
-    "pressure": 1008.42,
-    "hour": 0,
-    "weekday": 4,
+    "distance": 2.96, "temp": 35.84, "humidity": .66, "wind": 10.81,
+    "clouds": .78, "pressure": 1001.92, "hour": 23, "weekday": 0,
 }
 
 
@@ -36,7 +30,7 @@ def available_examples(bundle, options):
     if set(bundle["choices"]) != {"source", "destination", "name"}:
         return
     for arabic, english, categories in EXAMPLES:
-        if all(value in options[key] for key, value in categories.items()):
+        if all(value in options[key] for key, value in categories.items() if key in options):
             yield arabic, english, EXAMPLE_INPUTS | categories
 
 

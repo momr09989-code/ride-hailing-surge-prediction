@@ -8,8 +8,10 @@ import joblib
 import pandas as pd
 
 if __package__:
+    from .features import time_features, bounded_prediction
     from .demo_examples import example_buttons
 else:
+    from features import time_features, bounded_prediction
     from demo_examples import example_buttons
 
 TOKENS = {
@@ -309,7 +311,7 @@ def build_window(bundle):
         texts = {
             "ready": local("جاهز لحساب التوقع", "Ready to estimate"),
             "normal": local("سعر اعتيادي (بدون ذروة)", "Normal pricing range"),
-            "moderate": local("زيادة متوسطة متوقعة", "Moderate surge expected"),
+            "moderate": local("زيادة متوقعة", "Expected increase"),
             "high": local("ذروة سعرية مرتفعة", "High surge active"),
             "error": local("تنبيه في المدخلات", "Input check required"),
         }
@@ -346,19 +348,18 @@ def build_window(bundle):
                     _fail_validation(local(f"{arabic[key]} خارج النطاق.",
                                            f"{key.title()} must be between 0 and 1."))
                     return
-            value = float(bundle["pipeline"].predict(pd.DataFrame([row]))[0])
+            if row.get("wind", 0) < 0 or row.get("pressure", 1) <= 0:
+                raise ValueError("weather")
+            frame = pd.DataFrame([row])
+            if bundle.get("cyclic"):
+                frame = time_features(frame)
+            normal = float(cfg.get("normal_multiplier", 1.0))
+            value = float(bounded_prediction(bundle["pipeline"], frame, normal)[0])
             result.set(local("معامل السعر المتوقع", "Estimated multiplier") + f"   {value:.3f}×")
             hero_value.set(f"{value:.3f}×")
-            nearest = min(OBSERVED_TIERS, key=lambda t: abs(t - max(value, 1.0)))
-            tier_var.set(f"{nearest:.2f}×")
+            tier_var.set(f"{(value / normal - 1) * 100:.1f}%")
             _refresh_preview()
-            normal = float(cfg.get("normal_multiplier", 1.0))
-            if value <= normal + 0.05:
-                _apply_badge("normal")
-            elif value < 1.5:
-                _apply_badge("moderate")
-            else:
-                _apply_badge("high")
+            _apply_badge("normal" if round(value, 3) == round(normal, 3) else "moderate")
         except ValueError:
             _fail_validation(local("راجع الأرقام والمسافة.", "Check the numeric inputs and distance."))
 
@@ -389,7 +390,7 @@ def build_window(bundle):
             label.configure(text=local(arabic.get(key, key), labels.get(key, key.title())))
         button.configure(text=local("احسب التوقع", "Predict surge"))
         card_eyebrow.configure(text=local("بطاقة التوقع", "PREDICTION SUMMARY"))
-        tier_key_lbl.configure(text=local("أقرب فئة ملاحظة", "Nearest Lyft tier"))
+        tier_key_lbl.configure(text=local("الزيادة عن الأساسي", "Above base"))
         route_key_lbl.configure(text=local("المسار", "Route"))
         context_key_lbl.configure(text=local("الخدمة والساعة", "Service & hour"))
         scope_note.configure(text=local(
