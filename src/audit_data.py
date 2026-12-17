@@ -5,6 +5,11 @@ from pathlib import Path
 
 import pandas as pd
 
+if __package__:
+    from .dataset import load_quotes
+else:
+    from dataset import load_quotes
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -13,7 +18,7 @@ def main():
     parser.add_argument("--config", type=Path, default=ROOT / "config/dataset.json")
     parser.add_argument("--output", type=Path, default=ROOT / "reports/data_audit.json")
     args = parser.parse_args()
-    config = json.loads(args.config.read_text(encoding="utf-8"))
+    config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     frame = pd.read_csv(ROOT / config["path"])
     target_column = config["target_column"]
     company_column = config.get("company_column")
@@ -45,7 +50,19 @@ def main():
         blockers.append("Selected company has no records")
     elif not selected["has_target_variation"]:
         blockers.append("Selected company has a constant or empty target")
+    quality, cleaning = {}, {}
+    if selected:
+        try:
+            quotes, _, quality = load_quotes(config, audit=True)
+            cleaning = quotes.attrs["cleaning"]
+            if "distance" in quotes:
+                cleaning["zero_distance"] = int(quotes.distance.eq(0).sum())
+            if quotes[target_column].nunique() < 2:
+                blockers.append("Target has no variation after cleaning")
+        except (KeyError, ValueError, OSError) as error:
+            blockers.append(str(error))
     report = {
+        "cleaning": cleaning, "weather_quality": quality,
         "configuration": config,
         "selected_company": config["company_value"],
         "training_blockers": blockers,

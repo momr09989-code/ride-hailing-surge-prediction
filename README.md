@@ -4,16 +4,18 @@ This implementation of the Uber Surge Multiplier Prediction course idea uses Lyf
 
 ## Run on Windows
 
-Use Python 3.13 with Tk. From the project directory run:
+Use Python 3.13. Tk is needed only for classic mode. From the project directory run:
 
 ```powershell
 python -m pip install -r requirements.txt
 python src/app.py
 ```
 
-The GUI loads the included fitted model. Select the pickup, destination and service, enter local weekday, hour and distance, and adjust the weather. Weather defaults use training medians. The displayed result is a research estimate for Boston quotes collected in 2018.
+Double-click **Run SurgeScope.cmd** after installation, or use the Python command above. The bilingual desktop window runs offline with no browser or server. Close the window to quit. Explore prediction, analytics, model comparisons and data quality. For the original Tk interface use `python src/app.py --classic`.
 
-Use **Regular fare** or **Expected surge** to fill the form and run an example. With the included model, the examples predict 1.000× and 1.394×, selected to illustrate the range of predictions on the holdout. Edit any field and run the prediction again to compare. Choose العربية or English from the language menu.
+The GUI loads the included fitted model. Select the pickup, destination and service, enter local weekday, hour and distance, and adjust the weather. The dashboard starts with the regular fare example. The classic form uses training medians. The displayed result is a research estimate for Boston quotes collected in 2018.
+
+Use **Regular fare** or **Expected surge** to fill the form and run an example. With the included model, the examples predict 1.000× and 1.306×, selected to illustrate the range of predictions on the holdout. Edit any field and run the prediction again to compare. Choose العربية or English from the language menu.
 
 ## Reproduce or change the training data
 
@@ -27,18 +29,30 @@ python src/plot_analysis.py
 python src/app.py
 ```
 
-Edit config/dataset.json to select a new CSV, target, company, numeric and categorical fields, timezone and timestamp unit. Use a null company column for single-provider sources. Remove the weather block if the new source has no weather observations. Update nonnegative_features to match the new schema. Rerun the audit and training to regenerate the model, report and form choices. Retain a copy of the prior configuration and results for version comparisons.
+Edit config/dataset.json to select a new CSV, target, company, numeric and categorical fields, timezone and timestamp unit. Use a null company column for single-provider sources. Remove the weather block if the new source has no weather observations. Update nonnegative_features to match the new schema. Rerun the audit, training, outlier audit and chart generation to regenerate the model, report and form choices. Retain a copy of the prior configuration and results for version comparisons.
+
+For a separate run, use the same UTF-8 config for all four commands. Paths inside it are relative to the project root or absolute. Provide at least one numeric field, a varying training target, a positive base, and enough distinct times for three folds. Set `gap_hours` to match the time density (zero disables the gap). The rate fields in summary.json are fractions. Chart names and optional weather inputs are handled independently.
+
+```powershell
+python -m src.audit_data --config config/dataset.json --output alternative/data_audit.json
+python -m src.train --config config/dataset.json --output alternative
+python -m src.audit_outliers --config config/dataset.json --output alternative
+python -m src.plot_analysis --config config/dataset.json --output alternative
+python -m src.app --reports alternative
+```
+
+Run `python -m unittest discover -s tests -v` for regression checks on the bundled Boston reports. Without optional reports, the desktop application can still predict. The fitted model is required. Only load trusted model files.
 
 ## Experiment and discussion
 
-- The source has 693,071 quotes. Inspect reports/data_audit.json for duplicates, missing values and the per-provider target distribution. Remove 21 Lyft duplicates matching on all fields except ID (307,387 remain) and unusable timestamps or targets. Convert invalid numeric inputs and negative distances to missing. Impute numeric medians and common categories within each training fold. Preserve real high multipliers because predicting them is the objective.
+- The source has 693,071 quotes. Inspect reports/data_audit.json for duplicates, missing values and the per-provider target distribution. Reject missing timestamps and targets below the base or non-finite. Remove 21 Lyft duplicates matching on all fields except ID. With `deduplicate_by_features` enabled, count another 15 matches just once by timestamp, model inputs and target, retaining 307,372 rows. Price differences between these pairs are deliberately ignored because price is excluded from modeling. Convert invalid numeric inputs and nonpositive distances to missing. Impute numeric medians and common categories within each training fold. Preserve real high multipliers because predicting them is the objective.
 - Join weather at pickup location using the latest available observation within three hours. Encode Boston-local hour and weekday as sine/cosine pairs. Supply, demand and traffic are unobserved in this dataset. Price is excluded because it incorporates the target. Encode categorical fields and scale numeric features within each fold.
-- Use the oldest 80% of distinct timestamps for training and reserve the newest 20% for evaluation. Every quote at the same timestamp stays in one partition. Three expanding time folds select the smallest mean validation RMSE with GridSearchCV.
-- Compare the constant 1× baseline, simple and multiple linear regression, quadratic numerical features with Ridge, Ridge and a regression tree. Also evaluate a mean predictor, linear SVR, a neural network, random forest and histogram gradient boosting with and without triple weight on surge quotes. Apply a 1× floor during validation, testing and display.
-- Read reports/evaluation.json for each setting, validation RMSE, selected estimator and held-out MSE, RMSE and R². RMSE measures error in multiplier units. R² measures how much variation the model explains. Surge-only RMSE shows how well it handles the rarer increases. The target is numeric, so the natural target distribution is preserved.
+- Reserve the newest 20% of distinct timestamps for evaluation. Exclude the last hour before each validation and test boundary from fitting. The final split has 244,503 training, 797 gap and 62,072 test rows. Every quote at the same timestamp stays in one partition. Three expanding time folds select the smallest mean validation RMSE with GridSearchCV.
+- Compare the constant 1× baseline, simple and multiple linear regression, quadratic numerical features with Ridge, Ridge and a regression tree. Also evaluate a mean predictor, linear SVR, a neural network, random forest, Ridge with pickup/time interactions and histogram gradient boosting with and without triple weight on surge quotes. Apply a 1× floor during validation, testing and display.
+- Read reports/evaluation.json for all 39 settings, validation scores and dispersion, split windows, held-out MAE, MSE, RMSE, R² and errors by surge status. The full-encoding boosting variant keeps a separate indicator for each category. Missing metrics are displayed as a dash. RMSE measures error in multiplier units. R² measures how much variation the model explains. Surge-only RMSE shows how well it handles the rarer increases. The target is numeric, so the natural target distribution is preserved.
 - For the individual discussion, demonstrate one prediction, trace it to the fitted pipeline, explain the time split and price leakage, and relate the errors on surge quotes to the overall results. Each member should be ready to demonstrate their own contribution and explain a limitation.
 
-See [discussion and scores](reports/discussion-ar.md) and [five charts](reports/charts).
+See [technical fixes](reports/technical-fixes-ar.md), [discussion and scores](reports/discussion-ar.md) and [five charts](reports/charts).
 
 ## Team handover
 

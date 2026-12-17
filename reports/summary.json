@@ -1,0 +1,113 @@
+{
+  "configuration": {
+    "path": "data/raw/cab_rides.csv",
+    "target_column": "surge_multiplier",
+    "company_column": "cab_type",
+    "company_value": "Lyft",
+    "timestamp_column": "time_stamp",
+    "timestamp_unit": "ms",
+    "timezone": "America/New_York",
+    "numeric_features": [
+      "distance"
+    ],
+    "categorical_features": [
+      "source",
+      "destination",
+      "name"
+    ],
+    "excluded_columns": [
+      "price",
+      "id",
+      "product_id"
+    ],
+    "normal_multiplier": 1.0,
+    "weather": {
+      "path": "data/raw/weather.csv",
+      "ride_location": "source",
+      "station": "location",
+      "time": "time_stamp",
+      "unit": "s",
+      "features": [
+        "temp",
+        "humidity",
+        "wind",
+        "clouds",
+        "pressure"
+      ],
+      "max_age_hours": 3
+    },
+    "nonnegative_features": [
+      "distance"
+    ],
+    "identifier_columns": [
+      "id"
+    ],
+    "gap_hours": 1,
+    "deduplicate_by_features": true
+  },
+  "hour": [
+    0.06742580471621985,
+    0.06787899103326908,
+    0.06295926698720856,
+    0.0701934760257968,
+    0.06665636827064185,
+    0.06664165103189494,
+    0.06730984967466906,
+    0.06954225352112677,
+    0.08021033920900607,
+    0.06750357062316771,
+    0.0655811174185838,
+    0.059114407732074624,
+    0.06655598065400996,
+    0.06775108192807043,
+    0.06429087406693956,
+    0.07392863240566844,
+    0.06988859501482728,
+    0.07080848493998641,
+    0.06634292651574662,
+    0.0706877729257642,
+    0.06796116504854369,
+    0.07029568821232167,
+    0.07060459788922523,
+    0.06744539563165053
+  ],
+  "rate_unit": "fraction",
+  "pickup": {
+    "North End": 0.015224265136432838,
+    "Haymarket Square": 0.01600749619333932,
+    "North Station": 0.03336887414603325,
+    "West End": 0.038653219793587885,
+    "Financial District": 0.05737267459591339,
+    "South Station": 0.06635959091263956,
+    "Beacon Hill": 0.0805184603299293,
+    "Theatre District": 0.09636855094605712,
+    "Boston University": 0.09643163894745062,
+    "Fenway": 0.10265818337952301,
+    "Northeastern University": 0.10385756676557864,
+    "Back Bay": 0.11187339206361581
+  },
+  "charts": [
+    "01-surge-distribution.png",
+    "02-surge-by-hour.png",
+    "03-error-by-multiplier.png",
+    "04-pickup.png",
+    "05-correlations.png"
+  ],
+  "distribution": {
+    "1.0": 286397,
+    "1.25": 11085,
+    "1.5": 5065,
+    "1.75": 2420,
+    "2.0": 2239,
+    "2.5": 154,
+    "3.0": 12
+  },
+  "service": {
+    "Shared": 0.0,
+    "Lux": 0.08188241723922549,
+    "Lux Black": 0.08188561389810659,
+    "Lyft XL": 0.08188721232114622,
+    "Lux Black XL": 0.08188881080659015,
+    "Lyft": 0.08189040935444199
+  }
+}

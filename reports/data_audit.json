@@ -1,4 +1,44 @@
 {
+  "cleaning": {
+    "selected_rows": 307408,
+    "invalid_stamp": 0,
+    "missing_target": 0,
+    "below_base": 0,
+    "valid_rows": 307408,
+    "duplicates_ignoring_id": 21,
+    "additional_feature_matches": 15,
+    "clean_rows": 307372,
+    "zero_distance": 0
+  },
+  "weather_quality": {
+    "matched_quotes": 307372,
+    "unmatched_quotes": 0,
+    "duplicate_station_times": 0,
+    "raw": {
+      "rows": 6276,
+      "missing_by_column": {
+        "temp": 0,
+        "location": 0,
+        "clouds": 0,
+        "pressure": 0,
+        "rain": 5382,
+        "time_stamp": 0,
+        "humidity": 0,
+        "wind": 0,
+        "observed_at": 0
+      },
+      "start": "2018-11-26 03:40:44+00:00",
+      "end": "2018-12-18 18:45:02+00:00",
+      "overlaps_quotes": true
+    },
+    "missing_inputs_after_join": {
+      "temp": 0,
+      "humidity": 0,
+      "wind": 0,
+      "clouds": 0,
+      "pressure": 0
+    }
+  },
   "configuration": {
     "path": "data/raw/cab_rides.csv",
     "target_column": "surge_multiplier",
@@ -38,7 +78,12 @@
     },
     "nonnegative_features": [
       "distance"
-    ]
+    ],
+    "identifier_columns": [
+      "id"
+    ],
+    "gap_hours": 1,
+    "deduplicate_by_features": true
   },
   "selected_company": "Lyft",
   "training_blockers": [],

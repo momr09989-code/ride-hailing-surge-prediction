@@ -1,12 +1,13 @@
 """Editable examples for the Boston Lyft model."""
 
-from tkinter import ttk
 
 EXAMPLES = (
     (
         "سعر عادي",
         "Regular fare",
-        {"source": "Financial District", "destination": "Boston University", "name": "Shared", "distance": 5.41, "temp": 35.75, "humidity": .89, "wind": 10.17, "clouds": 1., "pressure": 1003.91, "hour": 6},
+        {"source": "Back Bay", "destination": "Haymarket Square", "name": "Shared",
+         "distance": 2.47, "temp": 38.53, "humidity": .76, "wind": 7.8, "clouds": .27,
+         "pressure": 1022.36, "hour": 5, "weekday": 6},
     ),
     (
         "زيادة متوقعة",
@@ -35,6 +36,8 @@ def available_examples(bundle, options):
 
 
 def example_buttons(parent, bundle, options, fields, predict):
+    from tkinter import ttk
+
     def load(values):
         for key, value in values.items():
             widget = fields[key]

@@ -37,5 +37,10 @@
   },
   "nonnegative_features": [
     "distance"
-  ]
+  ],
+  "identifier_columns": [
+    "id"
+  ],
+  "gap_hours": 1,
+  "deduplicate_by_features": true
 }
