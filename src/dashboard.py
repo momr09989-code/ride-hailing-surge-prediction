@@ -574,8 +574,8 @@ class Dashboard(QMainWindow):
             f"Ranked by temporal validation RMSE. Gap {gap:g} h. Minimum multiplier {floor:g}×."), "muted", True))
         rows = sorted(r["comparison"], key=lambda x: x["cv_rmse"])
         self.table(t("مقارنة النماذج", "Model comparison"),
-                   [t("النموذج", "Model"), "CV RMSE", "CV SD", "Test RMSE", "MSE", "MAE", "R²", "Surge RMSE"],
-                   [[x["model"], *[metric(x.get(k)) for k in
+                   [t("النموذج", "Model"), t("صفوف التدريب", "Fit rows"), "CV RMSE", "CV SD", "Test RMSE", "MSE", "MAE", "R²", "Surge RMSE"],
+                   [[x["model"], metric(x.get("fit_rows"), ","), *[metric(x.get(k)) for k in
                     ("cv_rmse", "cv_std", "rmse", "mse", "mae", "r2", "surge_rmse")]] for x in rows])
         threshold = r.get("false_surge_threshold", floor * 1.1)
         self.content.addWidget(label(t(

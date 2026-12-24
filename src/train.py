@@ -10,7 +10,10 @@ from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.ensemble import HistGradientBoostingRegressor, RandomForestRegressor
-from sklearn.svm import LinearSVR
+from sklearn.svm import LinearSVR, SVR
+from sklearn.base import clone
+from sklearn.ensemble import BaggingRegressor
+from sklearn.linear_model import SGDRegressor
 from sklearn.neural_network import MLPRegressor
 from sklearn.metrics import root_mean_squared_error, make_scorer
 from threadpoolctl import threadpool_limits
@@ -82,6 +85,13 @@ def main():
         ("Mean", prep, DummyRegressor(strategy="mean"), {}),
         ("Simple linear", simple, LinearRegression(), {}),
         ("Multiple linear", prep, LinearRegression(), {}),
+        ("Polynomial regression", poly, LinearRegression(), {}),
+        ("SGD regression", prep, SGDRegressor(random_state=42, average=True,
+                                             max_iter=1500, tol=1e-5), {"alpha": [0.0001, 0.001]}),
+        ("RBF SVR", prep, SVR(kernel="rbf", epsilon=0.1), {"C": [0.1, 1.0]}),
+        ("Bagging", prep, BaggingRegressor(
+            estimator=DecisionTreeRegressor(min_samples_leaf=30), n_estimators=20,
+            random_state=42, n_jobs=2), {"estimator__max_depth": [5, 9]}),
         ("Ridge", prep, Ridge(), {"alpha": [0.1, 1, 10, 100]}),
         ("Polynomial Ridge", poly, Ridge(), {"alpha": [1, 100, 1000]}),
         ("Decision tree", prep, DecisionTreeRegressor(random_state=42), {"max_depth": [3, 4, 8, 12], "min_samples_leaf": [10, 60]}),
@@ -113,15 +123,29 @@ def main():
         print(label, flush=True)
         pipeline = Pipeline([("prepare", transformer), ("model", estimator)])
         params = {"model__" + key: values for key, values in grid.items()}
-        search = GridSearchCV(pipeline, params, cv=folds, scoring=scoring, error_score="raise")
+        # Limit kernel fitting cost while scoring every validation and test row.
+        cv_folds = folds
+        fit_rows = np.arange(train.sum())
+        if label == "RBF SVR":
+            rng = np.random.default_rng(42)
+
+            def sample(rows):
+                return np.sort(rng.choice(rows, 8000, replace=False)) if len(rows) > 8000 else rows
+
+            cv_folds = [(sample(a), v) for a, v in folds]
+            fit_rows = sample(fit_rows)
+        search = GridSearchCV(pipeline, params, cv=cv_folds, scoring=scoring,
+                              error_score="raise", refit=False)
         kwargs = {}
         if label == "Weighted boosting":
             kwargs["model__sample_weight"] = np.where(y[train] > floor, 3.0, 1.0)
         search.fit(X[train], y[train], **kwargs)
-        fitted[label] = search.best_estimator_
+        fitted[label] = clone(pipeline).set_params(**search.best_params_).fit(
+            X[train].iloc[fit_rows], y[train].iloc[fit_rows], **kwargs)
         cv = search.cv_results_
         for i, setting in enumerate(cv["params"]):
             candidates.append(dict(model=label, settings=setting, cv_rmse=-cv["mean_test_score"][i],
+                                   fit_rows=len(fit_rows), fold_fit_rows=[len(a) for a, _ in cv_folds],
                                    cv_std=cv["std_test_score"][i],
                                    fold_rmse=[-cv[f"split{j}_test_score"][i] for j in range(len(folds))]))
 

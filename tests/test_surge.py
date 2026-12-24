@@ -87,7 +87,7 @@ class DesktopTests(unittest.TestCase):
                 if i == 2:
                     tables = w.centralWidget().findChildren(QTableWidget)
                     self.assertEqual(tables[0].rowCount(), len(w.report["comparison"]))
-                    self.assertEqual(tables[0].item(0, 7).text(), "—")
+                    self.assertEqual(tables[0].item(0, tables[0].columnCount() - 1).text(), "—")
             w.switch_language()
 
     def test_reports_are_optional_for_predictions(self):
