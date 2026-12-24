@@ -4,6 +4,20 @@ See the [submission review in Arabic](reports/submission-ar.md) for the six prep
 
 This implementation of the Uber Surge Multiplier Prediction course idea uses Lyft quotes from Boston. It estimates the multiplier displayed at request time. The source contains 385,663 Uber quotes with a constant target and 307,408 Lyft quotes with seven observed levels from 1× to 3×. Inform the TA of the Lyft dataset substitution.
 
+## Team responsibilities
+
+Select a name to open the member’s GitHub profile or a task to view its assigned issue.
+
+| Team member | Assigned task | Key files |
+| --- | --- | --- |
+| [Omar Mohamed](https://github.com/momr09989-code) | [Dataset selection - source, size and data quality](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/3) | [dataset.json](config/dataset.json), [audit_data.py](src/audit_data.py), [data_audit.json](reports/data_audit.json) |
+| [Abdelrahman](https://github.com/abdelrahmanmo1432007-collab) | [Data cleaning - missing values and duplicates](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/4) | [dataset.py](src/dataset.py), [audit_data.py](src/audit_data.py), [train.py](src/train.py) |
+| [Abdullah Mohamed](https://github.com/Abdullahmohamed243) | [Data preprocessing - outliers, imbalance, encoding and scaling](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/1) | [audit_outliers.py](src/audit_outliers.py), [train.py](src/train.py), [outliers.csv](reports/outliers.csv) |
+| [Omar Samir](https://github.com/os8042642-cpu) | [Model training - regression models](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/5) | [train.py](src/train.py), [dataset.py](src/dataset.py) |
+| [Ali Ashraf](https://github.com/aallyy55) | [Model comparison and justified best-model choice](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/6) | [train.py](src/train.py), [evaluation.json](reports/evaluation.json), [discussion-ar.md](reports/discussion-ar.md) |
+| [Nour El Din Saad Eissa](https://github.com/noursaad-spec) | [GridSearchCV and hyperparameter tuning](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/2) | [train.py](src/train.py), [dataset.py](src/dataset.py), [evaluation.json](reports/evaluation.json) |
+| [Ammar Yasser](https://github.com/ammar12132005-collab) | [Model evaluation - MSE, RMSE and R²](https://github.com/momr09989-code/ride-hailing-surge-prediction/issues/7) | [evaluation.json](reports/evaluation.json), [test_submission.py](tests/test_submission.py), [discussion-ar.md](reports/discussion-ar.md) |
+
 ## Run on Windows
 
 Use Python 3.13. Tk is needed only for classic mode. From the project directory run:
@@ -59,6 +73,6 @@ See [technical fixes](reports/technical-fixes-ar.md), [discussion and scores](re
 
 ## Team handover
 
-Each member should choose a substantive change, implement it on their own branch, run the relevant checks, and open a pull request under their own account. Suitable work includes investigating weather coverage, comparing errors by service, testing a new CSV configuration, and improving input validation. Record actual contributions in the pull requests.
+Each member should link their own commits or pull requests to their assigned issue and prepare to explain their work during the individual discussion.
 
 Run `python src/audit_outliers.py` to reproduce the [outlier audit](reports/outliers-ar.md) and its [per-feature counts](reports/outliers.csv).
